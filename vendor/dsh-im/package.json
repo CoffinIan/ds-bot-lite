@@ -1,0 +1,115 @@
+{
+  "name": "ds-bot-lite-feishu",
+  "version": "5.14.1-lite.1",
+  "description": "Feishu-only embedded runtime derived from @xmanrui/dsh-im 5.14.1 for DS Bot Lite (MIT; see LICENSE/THIRD_PARTY_NOTICES).",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ai-agent",
+    "im",
+    "instant-messaging",
+    "chatbot",
+    "feishu",
+    "lark",
+    "wechat",
+    "wecom",
+    "dingtalk",
+    "qq",
+    "slack",
+    "telegram",
+    "discord",
+    "whatsapp",
+    "imessage",
+    "matrix",
+    "ai-office"
+  ],
+  "author": "xmanrui (https://github.com/xmanrui)",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xmanrui/dsh-im.git"
+  },
+  "homepage": "https://github.com/xmanrui/dsh-im#readme",
+  "bugs": {
+    "url": "https://github.com/xmanrui/dsh-im/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "assets",
+    "bin",
+    "cordis.patch.yml",
+    "lib",
+    "locale/*.json",
+    "plugin-src",
+    "scripts/telegram-menu-scopes.mjs",
+    "scripts/verify-interface-language.mjs",
+    "scripts/verify-injected-context.mjs",
+    "scripts/verify-lan-management.mjs",
+    "scripts/verify-model-setting.mjs",
+    "scripts/verify-package.mjs",
+    "scripts/verify-session-channel-logos.mjs",
+    "scripts/verify-session-title-prefix.mjs",
+    "src",
+    "PROACTIVE_DELIVERY.md",
+    "PROACTIVE_DELIVERY.en.md",
+    "docs/client-integration.md",
+    "docs/group-history.md",
+    "docs/group-history.en.md",
+    "docs/preset-workspaces.md",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node plugin-src/client/build.mjs && node plugin-src/host/build.mjs",
+    "build:lite": "node plugin-src/client/build.mjs --channels=feishu && node plugin-src/host/build.mjs --channels=feishu",
+    "test": "node --test test/*.test.mjs test/channels/*/*.test.mjs",
+    "check": "npm run build && npm test && node scripts/verify-package.mjs",
+    "build:full": "node plugin-src/client/build.mjs --channels=all && node plugin-src/host/build.mjs --channels=all",
+    "prepublishOnly": "npm run build:full && node scripts/verify-package.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.1",
+    "@larksuiteoapi/node-sdk": "1.73.0",
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "esbuild": "0.25.9",
+    "https-proxy-agent": "5.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-test-renderer": "18.3.1",
+    "semver": "7.8.5",
+    "ws": "8.23.1"
+  },
+  "directories": {
+    "doc": "docs",
+    "lib": "lib",
+    "test": "test"
+  },
+  "optionalDependencies": {}
+}
