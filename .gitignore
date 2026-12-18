@@ -1,5 +1,4 @@
 node_modules/
-ds-bot/node_modules/
-upstream-ds-bot-0.4.13.tgz
 *.log
 .DS_Store
+
