@@ -1,0 +1,16 @@
+{
+  "name": "ds-bot-lite",
+  "version": "0.4.13-lite.1",
+  "private": true,
+  "description": "Native-first DS Bot Lite built on Fei-Craft/DS-Bot 0.4.13, with a single-bot Feishu gateway through @xmanrui/dsh-im.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "lite:apply": "node scripts/apply-lite.mjs",
+    "lite:status": "node bin/ds-bot-lite.mjs status",
+    "lite:verify": "node scripts/verify-lite.mjs"
+  },
+  "devDependencies": {
+    "isomorphic-git": "^1.45.14"
+  }
+}
